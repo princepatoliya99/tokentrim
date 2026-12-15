@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   TokenTrim design tokens — "the itemised receipt"
+   Tailwind v4: tokens live here as CSS variables and are mapped into the
+   theme with @theme (the v4 equivalent of tailwind.config — see
+   docs/DESIGN_SYSTEM.md). Dark theme is fully designed, not inverted.
+--------------------------------------------------------------------------- */
+
+:root {
+  --paper: #f6f3ec;
+  --ink: #14130f;
+  --muted: #6b675c;
+  --line: #e3decf;
+  --card: #fffdf8;
+  --lime: #c6f432;
+  --on-lime: #14130f;
+  --green: #1f6b3a;
+  --vermilion: #e8452c;
+  --focus: #1f6b3a;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0e0e0c;
+  --ink: #f1eee4;
+  --muted: #a8a294;
+  --line: #2c2b26;
+  --card: #171713;
+  --lime: #c6f432;
+  --on-lime: #14130f;
+  --green: #c6f432; /* lime is the savings text colour on dark (15.1:1) */
+  --vermilion: #ff6a4d; /* brightened for AA on ink-black */
+  --focus: #c6f432;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-lime: var(--lime);
+  --color-on-lime: var(--on-lime);
+  --color-green: var(--green);
+  --color-vermilion: var(--vermilion);
+  --color-focus: var(--focus);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain — inline SVG noise at 3% opacity, never over text flow */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Perforated receipt edge (top/bottom tear-off) */
+.receipt-edge {
+  --dot: 6px;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--dot) 50%,
+    transparent calc(var(--dot) - 0.5px),
+    black var(--dot)
+  );
+  mask-image: radial-gradient(
+    circle at var(--dot) 50%,
+    transparent calc(var(--dot) - 0.5px),
+    black var(--dot)
+  );
+  -webkit-mask-size: calc(var(--dot) * 2) 100%;
+  mask-size: calc(var(--dot) * 2) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* Dotted leader between a line-item label and its price */
+.leader {
+  flex: 1 1 auto;
+  margin: 0 0.5rem;
+  border-bottom: 1px dotted var(--muted);
+  transform: translateY(-0.3em);
+  min-width: 1.5rem;
+}
+
+/* All money / token values: mono + tabular figures so digits never jitter */
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Visible focus everywhere — keyboard users must always see where they are */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
