@@ -12,7 +12,6 @@ import * as React from "react";
 import { AnimatedMoney } from "@/components/landing/animated-money";
 import { Badge } from "@/components/ui/badge";
 import { ReceiptCard } from "@/components/ui/receipt";
-import { Slider } from "@/components/ui/slider";
 import { MODELS, PRICE_SNAPSHOT_DATE, PROVIDERS, getModel } from "@/lib/data/models";
 import { calculateLine } from "@/lib/engine";
 import { formatCompact, formatMoney, formatPercent } from "@/lib/format";
@@ -111,16 +110,17 @@ export function LiveReceiptWidget() {
               {formatCompact(requests)}
             </span>
           </div>
-          <Slider
+          {/* Native range: keyboard-operable, no slider library in bundle. */}
+          <input
             id="hero-volume"
+            type="range"
             aria-label={`Requests per month: ${requests.toLocaleString("en-US")}`}
             min={MIN_LOG}
             max={MAX_LOG}
             step={0.01}
-            value={[logVolume]}
-            onValueChange={([value]) => {
-              if (value !== undefined) setLogVolume(value);
-            }}
+            value={logVolume}
+            onChange={(event) => setLogVolume(Number(event.target.value))}
+            className="hero-range min-h-11 w-full"
           />
           <div aria-hidden className="flex justify-between font-mono text-xs text-muted">
             <span>1K</span>

@@ -7,28 +7,33 @@ import { OfflineBanner } from "@/components/shared/offline-banner";
 import { SampleButton } from "@/components/shared/sample-button";
 import { SkipLink } from "@/components/shared/skip-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { LazyToaster } from "@/components/shared/lazy-toaster";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-fraunces",
   display: "swap",
 });
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter-tight",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "600"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  // Mono is for small labels/figures, not the LCP headline — don't preload
+  // it ahead of Fraunces/Inter Tight.
+  preload: false,
 });
 
 const SITE_TITLE = "TokenTrim — Find the cheapest model that still does the job";
@@ -69,14 +74,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="paper-grain min-h-screen bg-paper text-ink">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <SkipLink />
-        <TooltipProvider delayDuration={200}>
           <OfflineBanner />
           <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-            <Link href="/" className="font-display text-2xl font-semibold tracking-tight">
+            <Link prefetch={false} href="/" className="font-display text-2xl font-semibold tracking-tight">
               Token<span className="bg-lime px-1 text-on-lime">Trim</span>
             </Link>
             <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
               <Link
+                prefetch={false}
                 href="/audit"
                 className="flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-muted hover:text-ink"
               >
@@ -103,16 +108,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav aria-label="Footer" className="flex gap-10">
                 <div className="flex flex-col">
                   <span className="font-medium text-ink">Product</span>
-                  <Link href="/audit" className="flex min-h-11 items-center hover:text-ink">
+                  <Link prefetch={false} href="/audit" className="flex min-h-11 items-center hover:text-ink">
                     Audit my LLM bill
                   </Link>
-                  <Link href="/results" className="flex min-h-11 items-center hover:text-ink">
+                  <Link prefetch={false} href="/results" className="flex min-h-11 items-center hover:text-ink">
                     My report
                   </Link>
                 </div>
                 <div className="flex flex-col">
                   <span className="font-medium text-ink">About</span>
-                  <Link href="/" className="flex min-h-11 items-center hover:text-ink">
+                  <Link prefetch={false} href="/" className="flex min-h-11 items-center hover:text-ink">
                     Home
                   </Link>
                 </div>
@@ -124,8 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               anywhere for quick actions.
             </div>
           </footer>
-          <Toaster />
-        </TooltipProvider>
+          <LazyToaster />
       </body>
     </html>
   );

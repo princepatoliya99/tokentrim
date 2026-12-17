@@ -25,10 +25,10 @@ every push method) — filenames below are exact.
 
 ## Demo video
 
-[Watch the demo walkthrough](docs/demo.webm) — screen recording
+[Watch the demo walkthrough](docs/demo.mp4) — screen recording
 (landing → describe → review → results receipt) captured 2026-12-16
 from the running app in demo mode. If the video file is missing from
-the repo, upload `docs/demo.webm` alongside the screenshots; the
+the repo, upload `docs/demo.mp4` alongside the screenshots; the
 60–90 second narration script is in
 [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md).
 

@@ -2,14 +2,28 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import {
-  Faq,
-  FinalCta,
-  HowItWorks,
-  LeverExplainer,
-  MockedSocialProof,
-  TrustStrip,
-} from "@/components/landing/landing-sections";
+import dynamic from "next/dynamic";
+
+// Below-fold sections are code-split (still server-rendered) so their JS
+// hydrates after the hero instead of blocking first interaction.
+const HowItWorks = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.HowItWorks),
+);
+const LeverExplainer = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.LeverExplainer),
+);
+const TrustStrip = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.TrustStrip),
+);
+const MockedSocialProof = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.MockedSocialProof),
+);
+const Faq = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.Faq),
+);
+const FinalCta = dynamic(() =>
+  import("@/components/landing/landing-sections").then((mod) => mod.FinalCta),
+);
 import { LiveReceiptWidget } from "@/components/landing/live-receipt-widget";
 import { SampleReportButton } from "@/components/landing/sample-report-button";
 import { SITE_URL } from "@/lib/site";
@@ -56,7 +70,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/audit">
+              <Link prefetch={false} href="/audit">
                 Audit my LLM bill
                 <ArrowRight aria-hidden />
               </Link>

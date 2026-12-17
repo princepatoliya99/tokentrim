@@ -140,3 +140,76 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes flow-arrow {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* Hero volume slider (native range, receipt styling) */
+.hero-range {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.hero-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.hero-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--lime);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+.hero-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.hero-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--lime);
+}
+
+/* Lever tabs: CSS-only radio tabs (no client JS below the hero) */
+.lever-panel {
+  display: none;
+}
+.lever-tabs:has(#lever-tab-downgrade:checked) [data-lever-panel="downgrade"],
+.lever-tabs:has(#lever-tab-routing:checked) [data-lever-panel="routing"],
+.lever-tabs:has(#lever-tab-caching:checked) [data-lever-panel="caching"],
+.lever-tabs:has(#lever-tab-batch:checked) [data-lever-panel="batch"],
+.lever-tabs:has(#lever-tab-committed:checked) [data-lever-panel="committed"] {
+  display: block;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Below-fold landing sections: skip offscreen rendering work */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}

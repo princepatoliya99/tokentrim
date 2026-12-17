@@ -1,6 +1,5 @@
 "use client";
 
-import { animate, useReducedMotion } from "motion/react";
 import * as React from "react";
 
 import { formatMoney, formatMoneyWhole } from "@/lib/format";
@@ -13,14 +12,21 @@ export interface AnimatedMoneyProps {
   className?: string;
 }
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /**
- * Count-up / odometer money figure. Tweens between values with motion;
- * jumps instantly when the user prefers reduced motion. The exact value
- * is exposed to assistive tech via aria-label; the ticking digits are
- * aria-hidden so screen readers are not spammed mid-animation.
+ * Count-up money figure. Tweens between values with requestAnimationFrame
+ * (no animation library in the landing bundle); jumps instantly when the
+ * user prefers reduced motion. The exact value is exposed to assistive
+ * tech as visually-hidden text; the ticking digits are aria-hidden so
+ * screen readers are not spammed mid-animation.
  */
 export function AnimatedMoney({ value, whole = false, className }: AnimatedMoneyProps) {
-  const reduceMotion = useReducedMotion();
   const format = whole ? formatMoneyWhole : formatMoney;
   // First paint (incl. SSR) shows the real computed value — no $0.00 flash.
   // Count-up animation only runs when the value later changes (slider/model).
@@ -28,27 +34,29 @@ export function AnimatedMoney({ value, whole = false, className }: AnimatedMoney
   const previous = React.useRef(value);
 
   React.useEffect(() => {
-    if (reduceMotion) {
-      previous.current = value;
+    const from = previous.current;
+    previous.current = value;
+    if (from === value || prefersReducedMotion()) {
+      setDisplay(value);
       return;
     }
-    const controls = animate(previous.current, value, {
-      duration: 0.45,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setDisplay(latest),
-      onComplete: () => {
-        previous.current = value;
-      },
-    });
-    return () => {
-      previous.current = value;
-      controls.stop();
+    let frame = 0;
+    const start = performance.now();
+    const duration = 450;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - t) ** 3;
+      setDisplay(from + (value - from) * eased);
+      if (t < 1) frame = requestAnimationFrame(tick);
     };
-  }, [value, reduceMotion]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
 
   return (
-    <span className={cn("money", className)} aria-label={format(value)}>
-      <span aria-hidden>{format(reduceMotion ? value : display)}</span>
+    <span className={cn("money", className)}>
+      <span className="sr-only">{format(value)}</span>
+      <span aria-hidden>{format(display)}</span>
     </span>
   );
 }

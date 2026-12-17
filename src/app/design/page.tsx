@@ -18,7 +18,8 @@ import { Input, Label, Textarea } from "@/components/ui/input";
 import { ReceiptCard, ReceiptRow } from "@/components/ui/receipt";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Slider } from "@/components/ui/slider";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { PRICE_SNAPSHOT_DATE } from "@/lib/data/models";
 
 const swatches = [
   { name: "paper", varName: "--paper", hex: "#F6F3EC / #0E0E0C" },
@@ -45,6 +46,7 @@ export default function DesignPage() {
   const [prefix, setPrefix] = React.useState([60]);
 
   return (
+    <TooltipProvider delayDuration={200}>
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
       <p className="font-mono text-sm uppercase tracking-widest text-green">Frontend Phase 1</p>
       <h1 className="mt-3 font-display text-5xl tracking-tight">
@@ -162,7 +164,7 @@ export default function DesignPage() {
               We guessed this from &ldquo;long system prompt&rdquo;. Edit if wrong.
             </TooltipContent>
           </Tooltip>
-          <Badge>Price checked 2026-12-16</Badge>
+          <Badge>Price checked {PRICE_SNAPSHOT_DATE}</Badge>
         </div>
       </Section>
 
@@ -225,5 +227,6 @@ export default function DesignPage() {
         </div>
       </Section>
     </div>
+    </TooltipProvider>
   );
 }

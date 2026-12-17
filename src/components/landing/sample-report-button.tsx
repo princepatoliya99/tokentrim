@@ -4,8 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { trackEvent } from "@/lib/api/client";
-import { useAuditStore } from "@/lib/store/use-audit-store";
 
 /** Loads the sample workload into the store and jumps to its report. */
 export function SampleReportButton({
@@ -18,14 +16,18 @@ export function SampleReportButton({
   label?: string;
 }) {
   const router = useRouter();
-  const loadSample = useAuditStore((state) => state.loadSample);
 
   return (
     <Button
       variant={variant}
       size={size}
-      onClick={() => {
-        loadSample();
+      onClick={async () => {
+        // Store + analytics load on click, keeping them out of first load.
+        const [{ useAuditStore }, { trackEvent }] = await Promise.all([
+          import("@/lib/store/use-audit-store"),
+          import("@/lib/api/client"),
+        ]);
+        useAuditStore.getState().loadSample();
         trackEvent("sample_report_clicked", { from: "landing" });
         router.push("/results");
       }}

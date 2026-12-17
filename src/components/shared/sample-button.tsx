@@ -2,19 +2,19 @@
 
 import { useRouter } from "next/navigation";
 
-import { useAuditStore } from "@/lib/store/use-audit-store";
 import { cn } from "@/lib/utils";
 
-/** Nav "Sample" action: loads the sample workload and opens its report. */
+/** Nav "Sample" action: loads the sample workload and opens its report.
+ * The store (zustand+persist) loads on click, not in the initial bundle. */
 export function SampleButton({ className }: { className?: string }) {
   const router = useRouter();
-  const loadSample = useAuditStore((state) => state.loadSample);
 
   return (
     <button
       type="button"
-      onClick={() => {
-        loadSample();
+      onClick={async () => {
+        const { useAuditStore } = await import("@/lib/store/use-audit-store");
+        useAuditStore.getState().loadSample();
         router.push("/results");
       }}
       className={cn(

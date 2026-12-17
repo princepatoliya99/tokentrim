@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AuditClient } from "@/components/intake/audit-client";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const metadata: Metadata = {
   title: "Audit your LLM bill — TokenTrim",
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function AuditPage() {
-  return <AuditClient />;
+  return (
+    <TooltipProvider delayDuration={200}>
+      <AuditClient />
+    </TooltipProvider>
+  );
 }

@@ -12,12 +12,15 @@ export function ReceiptCard({
   children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
+  // A labelled receipt is a landmark region; an unlabelled one is a plain box.
+  // (aria-label on a generic div is prohibited by ARIA.)
+  const Tag = props["aria-label"] || props["aria-labelledby"] ? "section" : "div";
   return (
-    <div className={cn("rounded-card border border-line bg-card text-ink", className)} {...props}>
+    <Tag className={cn("rounded-card border border-line bg-card text-ink", className)} {...props}>
       <div aria-hidden className="receipt-edge h-2 border-b border-line bg-paper" />
       <div className="p-5">{children}</div>
       <div aria-hidden className="receipt-edge h-2 rotate-180 border-b border-line bg-paper" />
-    </div>
+    </Tag>
   );
 }
 
