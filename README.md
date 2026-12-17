@@ -4,7 +4,7 @@ TokenTrim is a free LLM bill audit for engineers and founders who pay for AI API
 
 **Live URL:** https://tokentrim-ebon.vercel.app (opens without login; verified in an unauthenticated fetch 2026-12-17).
 
-**Live-site intake mode (honest status, 2026-12-17):** the deployed site currently runs the **labelled demo parser** for plain-English intake — no LLM API key is set on Vercel yet, so `/api/health` reports `demoMode: true`. The cost engine, prices and report maths are identical either way; setting `LLM_API_KEY` + `AI_ENABLED=true` in Vercel and redeploying switches intake to the real LLM (see [docs/DEPLOY_GUIDE.md](docs/DEPLOY_GUIDE.md)).
+**Live-site intake mode (2026-12-17):** the deployed site runs **real LLM intake** (Groq `openai/gpt-oss-20b` via an OpenAI-compatible endpoint, key in Vercel env); `/api/health` reports `intakeMode: "llm"`. Verified live with "support bot, 40k chats a month, plus a nightly job tagging 200k tickets" reaching the confirm step. With no keys set locally it falls back to the labelled demo parser.
 
 ## Screenshots
 
