@@ -60,7 +60,7 @@ export class IntakeProviderError extends Error {
  */
 const ASSUMED_INPUT_USD_PER_1M = 1;
 const ASSUMED_OUTPUT_USD_PER_1M = 4;
-const MAX_OUTPUT_TOKENS = 900;
+const MAX_OUTPUT_TOKENS = 3000;
 /** System prompt (catalogue list included) is roughly this many tokens. */
 const SYSTEM_PROMPT_TOKENS = 1500;
 
@@ -93,7 +93,7 @@ interface ChatMessage {
 }
 
 interface ChatCompletionResponse {
-  choices?: { message?: { content?: string | null } }[];
+  choices?: { message?: { content?: string | null; reasoning_content?: string | null } }[];
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 }
 
@@ -152,7 +152,8 @@ async function callChatCompletions(
   }
 
   const data = (await response.json()) as ChatCompletionResponse;
-  const content = data.choices?.[0]?.message?.content;
+  const msg = data.choices?.[0]?.message;
+  const content = msg?.content || msg?.reasoning_content;
   if (!content) {
     throw new IntakeProviderError("LLM_EMPTY_RESPONSE", "Intake model returned no content.");
   }
