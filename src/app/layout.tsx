@@ -9,6 +9,7 @@ import { SkipLink } from "@/components/shared/skip-link";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
@@ -30,10 +31,28 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_TITLE = "TokenTrim — Find the cheapest model that still does the job";
+const SITE_DESCRIPTION =
+  "Free LLM bill audit: see what you spend today, which cheaper models meet your quality needs, and how much you could save. By Meterline.";
+const OG_IMAGE = `${SITE_URL}/api/og/default`;
+
 export const metadata: Metadata = {
-  title: "TokenTrim — Find the cheapest model that still does the job",
-  description:
-    "Free LLM bill audit: see what you spend today, which cheaper models meet your quality needs, and how much you could save. By Meterline.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    type: "website",
+    url: SITE_URL,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE_TITLE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 /** Runs before paint: stored theme, else OS preference. Prevents FOUC. */
@@ -64,12 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Audit
               </Link>
               <SampleButton className="hidden sm:flex" />
-              <Link
-                href="/design"
-                className="hidden min-h-11 items-center rounded-control px-3 text-sm font-medium text-muted hover:text-ink md:flex"
-              >
-                Design
-              </Link>
               <CommandPalette />
               <ThemeToggle />
             </nav>
@@ -99,9 +112,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
                 <div className="flex flex-col">
                   <span className="font-medium text-ink">About</span>
-                  <Link href="/design" className="flex min-h-11 items-center hover:text-ink">
-                    Design system
-                  </Link>
                   <Link href="/" className="flex min-h-11 items-center hover:text-ink">
                     Home
                   </Link>

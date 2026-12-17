@@ -9,7 +9,7 @@ Before every commit: `git status` (check nothing secret is staged — no `.env.l
 ### Chunk 1 — Foundation and design system
 
 ```bash
-git add package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs eslint.config.mjs vitest.config.ts vercel.json .gitignore .env.example .github src/app/layout.tsx src/app/globals.css src/app/icon.svg src/app/design src/components/ui src/components/shared/theme-toggle.tsx src/components/shared/skip-link.tsx src/lib/env.ts src/lib/utils.ts src/lib/motion src/test docs/DESIGN_SYSTEM.md docs/DECISIONS.md
+git add package.json package-lock.json tsconfig.json next.config.ts postcss.config.mjs eslint.config.mjs vitest.config.mts vercel.json .gitignore .env.example .github src/app/layout.tsx src/app/globals.css src/app/icon.svg src/app/design src/components/ui src/components/shared/theme-toggle.tsx src/components/shared/skip-link.tsx src/lib/env.ts src/lib/utils.ts src/lib/motion src/test docs/DESIGN_SYSTEM.md docs/DECISIONS.md
 git commit -m "feat: project foundation and receipt design system"
 ```
 

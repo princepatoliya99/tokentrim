@@ -19,6 +19,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Pin the workspace root to this project (a stray lockfile in a parent
+  // directory otherwise makes Turbopack guess the wrong root).
+  turbopack: { root: process.cwd() },
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {

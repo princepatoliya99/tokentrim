@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 
 import {
@@ -11,35 +10,34 @@ import {
   MockedSocialProof,
   TrustStrip,
 } from "@/components/landing/landing-sections";
+import { LiveReceiptWidget } from "@/components/landing/live-receipt-widget";
 import { SampleReportButton } from "@/components/landing/sample-report-button";
+import { SITE_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { MODELS, PRICE_SNAPSHOT_DATE, PROVIDERS } from "@/lib/data/models";
 
-export const metadata: Metadata = {
-  title: "TokenTrim — Your AI bill, audited line by line",
-  description:
-    "Free LLM bill audit: describe your workload, see what you spend today, what you could pay, and exactly which lever saves what. Prices sourced and dated.",
-};
+const PAGE_TITLE = "TokenTrim — Your AI bill, audited line by line";
+const PAGE_DESCRIPTION =
+  "Free LLM bill audit: describe your workload, see what you spend today, what you could pay, and exactly which lever saves what. Prices sourced and dated.";
+const OG_IMAGE = `${SITE_URL}/api/og/default`;
 
-/** The live receipt pulls in the engine + motion; load it lazily. */
-const LiveReceiptWidget = dynamic(
-  () => import("@/components/landing/live-receipt-widget").then((mod) => mod.LiveReceiptWidget),
-  {
-    loading: () => (
-      <div aria-hidden className="min-h-[480px] rounded-card border border-line bg-card p-5">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">
-          Live audit · illustrative
-        </p>
-        <div className="mt-6 space-y-3">
-          <div className="h-11 rounded-control bg-line/60" />
-          <div className="h-11 rounded-control bg-line/60" />
-          <div className="h-6 w-2/3 rounded-control bg-line/60" />
-          <div className="h-6 w-1/2 rounded-control bg-line/60" />
-        </div>
-      </div>
-    ),
+export const metadata: Metadata = {
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    type: "website",
+    url: SITE_URL,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: PAGE_TITLE }],
   },
-);
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+};
 
 export default function HomePage() {
   return (

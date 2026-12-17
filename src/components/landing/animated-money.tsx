@@ -22,8 +22,10 @@ export interface AnimatedMoneyProps {
 export function AnimatedMoney({ value, whole = false, className }: AnimatedMoneyProps) {
   const reduceMotion = useReducedMotion();
   const format = whole ? formatMoneyWhole : formatMoney;
-  const [display, setDisplay] = React.useState(0);
-  const previous = React.useRef(0);
+  // First paint (incl. SSR) shows the real computed value — no $0.00 flash.
+  // Count-up animation only runs when the value later changes (slider/model).
+  const [display, setDisplay] = React.useState(value);
+  const previous = React.useRef(value);
 
   React.useEffect(() => {
     if (reduceMotion) {

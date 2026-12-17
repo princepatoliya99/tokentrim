@@ -12,6 +12,14 @@ The original plan was a six-day build (16–21 Dec), phase by phase, stopping af
 
 Then the plan changed twice in one day: first a submit-today scare, then PP's clarification — not urgent, submit in 1–2 days (17–18 Dec), slow and perfect, superseding the original 21 Dec six-day plan. I overrode the phase-by-phase stop-points and asked for the whole app in one build, keeping the phase order as commit chunks to review and commit across 16–18 Dec. That trade-off is recorded in `docs/DECISIONS.md`. The build itself covered: model registry and pricing sources, the cost engine with its lever waterfall, manual + plain-English intake (real LLM path plus a labelled demo parser), results receipt with waterfall and what-if, share links with OG images, lead capture with saving-band CTAs, Supabase schema with RLS, rate limiting and the spend ledger, and these docs.
 
+## 2026-12-17 — Live on Vercel, then a fix pass
+
+TokenTrim deployed to Vercel production from GitHub `main` (`4ef06b0`): https://tokentrim-ebon.vercel.app. It opens without login (production domain is public; only preview URLs sit behind Vercel login). The live site runs zero-env demo mode: plain-English intake uses the labelled demo parser because no LLM key is set on Vercel yet — the cost engine and report maths are the same either way, and `/api/health` says so honestly.
+
+Same-day fixes, matching `BUILD_LOG.md` Day 2: the landing receipt widget rendered $0.00 on first paint before counting up — it now server-renders the real computed figures and only animates when the user changes the slider or model. Landing page gained Open Graph + Twitter card tags (report pages already had them, savings figure in the OG image). The "Design" link came out of the public nav, footer and command palette; the `/design` page itself stays. `POST /api/report` got the missing rate limit (20/hour/IP, 429 with `retryAfterSeconds`, tested). `vitest.config.ts` became `vitest.config.mts`, Turbopack's root is pinned in `next.config.ts`, and the README now carries the real live URL plus the honest demo-parser status.
+
+Still open, unchanged from yesterday: 10 todo-verify prices, no customer conversations completed yet, real LLM intake not yet enabled on the live site.
+
 ## Decisions that mattered
 
 - **Downgrade XOR routing.** The first spec stacked downgrade → routing → caching/batch. On paper that can double-count and is hard to explain. Pricing both and taking the bigger saving is simpler and the lever savings still sum exactly.
@@ -30,10 +38,10 @@ Then the plan changed twice in one day: first a submit-today scare, then PP's cl
 - 10 of 21 model prices are marked todo-verify in `PRICING_SOURCES.md` (secondary terms confirmed, primary page not fully re-checked). They are labelled, not hidden.
 - The intake prompt has only been exercised with test inputs I wrote (including a support-bot example), not real user text. Inferred-field defaults are guesses until real users correct them.
 - No customer conversations are completed yet — see `CUSTOMER_CONVERSATIONS.md` for the honest status and the outreach plan.
-- Lighthouse and final test counts need a last run on the deployed build before submitting; placeholders mark where those numbers go.
+- Lighthouse still needs a run on the deployed build before submitting.
 
 ## Next (if time after submission)
 
-Verify the 10 todo-verify prices, run real customer conversations, add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
+Verify the 10 todo-verify prices, run real customer conversations, enable the real LLM intake on Vercel (key + redeploy), add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
 
 _PLACEHOLDER — PP: add anything only you know: hours, what you ran yourself, what surprised you._

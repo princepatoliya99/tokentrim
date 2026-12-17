@@ -2,7 +2,9 @@
 
 TokenTrim is a free LLM bill audit for engineers and founders who pay for AI APIs and suspect they are overpaying. Describe your workload in plain English (or fill a short form), review what was understood, and get an itemised "receipt" showing what you spend today, what you could spend, and exactly how much each savings lever is worth. It is built for Meterline, a fictional company, as the Credex Web Dev Intern Round 1 assignment — the audit is real and deterministic; Meterline itself is not a real business.
 
-**Live URL:** _PLACEHOLDER — pending deploy. Paste the Vercel URL here after deploying (see [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md)). Do not submit with this placeholder._
+**Live URL:** https://tokentrim-ebon.vercel.app (opens without login; verified in an unauthenticated fetch 2026-12-17).
+
+**Live-site intake mode (honest status, 2026-12-17):** the deployed site currently runs the **labelled demo parser** for plain-English intake — no LLM API key is set on Vercel yet, so `/api/health` reports `demoMode: true`. The cost engine, prices and report maths are identical either way; setting `LLM_API_KEY` + `AI_ENABLED=true` in Vercel and redeploying switches intake to the real LLM (see [docs/DEPLOY_GUIDE.md](docs/DEPLOY_GUIDE.md)).
 
 ## Screenshots
 

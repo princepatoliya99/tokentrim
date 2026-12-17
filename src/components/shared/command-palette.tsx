@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
-import { Calculator, Copy, Home, Moon, Palette, ReceiptText, Search } from "lucide-react";
+import { Calculator, Copy, Home, Moon, ReceiptText, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
@@ -112,9 +112,6 @@ export function CommandPalette() {
             </Command.Item>
             <Command.Item className={itemClass} onSelect={() => run(() => router.push("/"))}>
               <Home className="size-4 shrink-0" aria-hidden /> Home
-            </Command.Item>
-            <Command.Item className={itemClass} onSelect={() => run(() => router.push("/design"))}>
-              <Palette className="size-4 shrink-0" aria-hidden /> Design system
             </Command.Item>
           </Command.Group>
           <Command.Group

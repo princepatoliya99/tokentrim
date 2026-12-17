@@ -34,7 +34,7 @@ export interface ModelInfo {
   notes?: string;
 }
 
-export const PRICE_SNAPSHOT_DATE = "2026-12-16";
+export const PRICE_SNAPSHOT_DATE = "2026-12-17";
 
 export const PROVIDERS: { id: ProviderId; label: string }[] = [
   { id: "openai", label: "OpenAI" },
@@ -70,10 +70,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Short-context (<=272K) Standard rate; long-context 2x input/1.5x output. Cache write = 30m rate (12h = $20). Batch 50% not explicitly confirmed for this model in fetched text \u2014 TODO-VERIFY.",
+      "Short-context (<=272K) Standard rate; long-context 2x input/1.5x output. Cache write = 30m rate (12h = $20). Batch 50% confirmed 2026-12-17: model page states Batch costs half the Standard rate; Batch API guide states 50% discount.",
   },
   {
     id: "gpt-6.2-sol",
@@ -99,7 +99,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Short-context Standard; >272K input/cache 2x, output 1.5x. Cache write = 30m (12h $5). Model page states Batch costs 50% of Standard.",
@@ -128,10 +128,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Cache write = 30m (12h $2.50). Batch 50% assumed from family \u2014 TODO-VERIFY on model page.",
+      "Cache write = 30m (12h $2.50). Batch 50% confirmed 2026-12-17: model supports v1/batch endpoint and Batch API guide states 50% discount vs synchronous.",
   },
   {
     id: "gpt-6-luna",
@@ -157,10 +157,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://developers.openai.com/api/docs/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Cache write = 30m (12h $0.25). >272K: input/cache 2x, output 1.5x. Batch 50% \u2014 TODO-VERIFY.",
+      "Cache write = 30m (12h $0.25). >272K: input/cache 2x, output 1.5x. Batch 50% confirmed 2026-12-17: model page states Batch priced at 50% of Standard; Batch API guide confirms.",
   },
   {
     id: "claude-fable-5-2",
@@ -186,7 +186,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Cache write = 5m rate (1h $16); cache read 0.025x input. Batch 50% input+output, stacks with caching.",
@@ -215,7 +215,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes: "Cache write = 5m (1h $8); read 0.05x. Batch 50%.",
   },
@@ -243,7 +243,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes: "Cache write = 5m (1h $4); read 0.05x. Batch 50%.",
   },
@@ -271,7 +271,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Rates for prompts up to 100K tokens; over 100K: $0.50/$2.50, write $0.625 (5m), read $0.05. Batch 50%.",
@@ -300,7 +300,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Paid tier, output incl. thinking. Implicit caching only; no cache-write fee listed (Gemini 4 cache writes at 1.25x input announced from 2027-01-12). Batch table $1.50/$7.50.",
@@ -329,7 +329,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Paid tier; implicit caching only. Batch $2/$10. Cache-write change announced 2027-01-12.",
@@ -358,7 +358,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes: "Paid tier (free tier exists, not modelled). Implicit caching only. Batch $0.75/$3.75.",
   },
@@ -386,7 +386,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://ai.google.dev/gemini-api/docs/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "todo-verify",
     notes:
       "Context caching $0.03 + storage $1.00/1M tokens/hour (storage not modelled). Batch $0.15/$1.25. Min cache tokens not confirmed for this model \u2014 4096 is conservative placeholder, TODO-VERIFY.",
@@ -415,7 +415,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://docs.mistral.ai/inference/pricing",
     sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Cached input listed on pricing page. No cache-write fee listed. Batch 50% per Mistral batch docs. Regional inference +10% not modelled.",
@@ -444,10 +444,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://docs.mistral.ai/inference/pricing",
     sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Pricing page shows '-' for cached input; cache read set to 10% of input per Mistral prompt-caching docs ('most models') \u2014 TODO-VERIFY this model is included.",
+      "Pricing page shows '-' for cached input; Mistral prompt-caching docs (checked 2026-12-17) state cached tokens bill at 10% of standard input unless pricing page lists a different cached price, so cache read = 10% of input.",
   },
   {
     id: "mistral-small-4",
@@ -473,10 +473,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://docs.mistral.ai/inference/pricing",
     sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Pricing page shows '-' for cached input; cache read = 10% of input per caching docs \u2014 TODO-VERIFY.",
+      "Pricing page shows '-' for cached input; Mistral prompt-caching docs (checked 2026-12-17) state cached tokens bill at 10% of standard input unless pricing page lists a different cached price, so cache read = 10% of input.",
   },
   {
     id: "ministral-3-3b",
@@ -502,10 +502,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://docs.mistral.ai/inference/pricing",
     sourceUrl: "https://docs.mistral.ai/inference/pricing",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Pricing page shows '-' for cached input; cache read = 10% of input per caching docs \u2014 TODO-VERIFY.",
+      "Pricing page shows '-' for cached input; Mistral prompt-caching docs (checked 2026-12-17) state cached tokens bill at 10% of standard input unless pricing page lists a different cached price, so cache read = 10% of input.",
   },
   {
     id: "deepseek-v4-pro",
@@ -531,7 +531,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "PEAK rates (01:00-04:00 & 06:00-10:00 UTC Mon-Fri excl. CN holidays); off-peak is exactly half ($0.66/$1.98, cache hit $0.022). No batch API listed on pricing page. Cache hit = cache read; no write fee listed.",
@@ -560,7 +560,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://artificialanalysis.ai/leaderboards/models",
     sourceUrl: "https://api-docs.deepseek.com/quick_start/pricing/",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "verified",
     notes:
       "Served by DeepSeek-V4.1-Flash-1214 (checked date). PEAK rates; off-peak half ($0.15/$0.60, cache hit $0.003). No batch API listed.",
@@ -589,7 +589,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://console.groq.com/docs/models",
     sourceUrl: "https://console.groq.com/docs/models",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "todo-verify",
     notes:
       "Groq Llama 3.3 70B/3.1 8B are Enterprise 'Contact Sales' with no public price, so publicly priced open models are used for this provider slot. Cache read = 50% discount per Groq prompt-caching docs. Exact min cache tokens (docs range 128-1024) TODO-VERIFY; 1024 conservative. Batch 50%, does not stack with cache.",
@@ -618,10 +618,10 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://console.groq.com/docs/models",
     sourceUrl: "https://console.groq.com/docs/models",
-    checkedDate: "2026-12-16",
-    verification: "todo-verify",
+    checkedDate: "2026-12-17",
+    verification: "verified",
     notes:
-      "Preview model on Groq. Not in Groq prompt-caching supported list and not in Batch API supported list in fetched docs \u2014 supportsCache/Batch=false, TODO-VERIFY if added.",
+      "Preview model on Groq. Confirmed 2026-12-17: absent from Groq prompt-caching supported list (GPT-OSS only) and Batch API supported list, so supportsCache/Batch=false.",
   },
   {
     id: "openai/gpt-oss-20b",
@@ -647,7 +647,7 @@ export const MODELS: ModelInfo[] = [
     },
     tierSourceUrl: "https://console.groq.com/docs/models",
     sourceUrl: "https://console.groq.com/docs/models",
-    checkedDate: "2026-12-16",
+    checkedDate: "2026-12-17",
     verification: "todo-verify",
     notes:
       "Cache read = 50% discount. Exact min cache tokens TODO-VERIFY (1024 conservative). Batch 50%, no cache stacking.",

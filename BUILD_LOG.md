@@ -3,8 +3,8 @@
 One entry per day. Honest entries only — never backdate, never present a
 plan as something that already happened. PP is submitting in 1–2 days
 (17–18 Dec), so this log will not fabricate six days: Day 1 below is
-factual, the following entries are labelled drafts PP must convert to
-what he actually does each day (or delete), with real hours.
+factual, Day 2 below is factual; the remaining entry is a labelled draft PP must
+convert to what he actually does that day (or delete), with real hours.
 
 ## Day 1 — 2026-12-16
 
@@ -16,17 +16,19 @@ what he actually does each day (or delete), with real hours.
 
 ---
 
+## Day 2 — 2026-12-17
+
+**Hours worked:** _PLACEHOLDER — PP: fill in your real hours for today before submitting._
+**Shipped today:** TokenTrim went live on Vercel (production, from GitHub `main` commit `4ef06b0`): https://tokentrim-ebon.vercel.app, verified reachable without login (incognito-safe). The live site runs in zero-env demo mode — labelled demo parser for plain-English intake, no LLM key set yet; the deterministic cost engine is identical. Then a fix pass: landing receipt widget now renders the real computed figures on first paint (no $0.00 flash; count-up only when the user changes slider/model), Open Graph + Twitter card tags added to the landing page (report pages already had them, with the savings figure in the OG image), "Design" link removed from the public nav/footer/command palette (`/design` page kept), `POST /api/report` rate-limited to 20/hour/IP with tests, `vitest.config.ts` renamed to `vitest.config.mts`, Turbopack root pinned in `next.config.ts`, README live URL filled in, DEVLOG aligned with this log. Lint, typecheck, tests and production build re-run after the fixes.
+**Learned:** A count-up that starts at 0 makes the first paint lie ($0.00) even when the engine is right — render the real number first, animate only on change. Deployment protection settings are worth checking explicitly: preview URLs can sit behind login while the production domain is public.
+**Stuck on:** Real LLM intake not yet enabled on the live site (needs `LLM_API_KEY` in Vercel + redeploy); 10 of 21 model prices still todo-verify; no customer conversations completed yet. _PLACEHOLDER — PP: add anything else you personally got stuck on._
+**Tomorrow:** _PLACEHOLDER — PP: write what you actually plan/do next (e.g. enable real LLM on Vercel, price verification, customer conversations, RETRO in your own words)._
+
+---
+
 ## DRAFT — following days (not completed work yet)
 
 Submission is planned for 17–18 Dec 2026. The entries below are **labelled drafts mapped to the commit chunks in `docs/COMMIT_PLAN.md`**, to be edited into honest entries **only for work actually done that day**, with real hours and real dates. Delete any day that does not happen; never backdate.
-
-### DRAFT Day 2 — 2026-12-17 (intake + results + backend review/commit, deploy)
-
-**Hours worked:** _DRAFT — fill in real hours or delete._
-**Shipped today:** _DRAFT — e.g. reviewed/committed chunks 4–6, deployed to Vercel (zero-env first), incognito checks, outreach for customer conversations sent. Edit to what you actually did._
-**Learned:** _DRAFT_
-**Stuck on:** _DRAFT_
-**Tomorrow:** _DRAFT_
 
 ### DRAFT Day 3 — 2026-12-18 (docs, screenshots, video, submit)
 
