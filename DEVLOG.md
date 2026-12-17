@@ -2,7 +2,6 @@
 
 Honest development notes for this build. This project was built with heavy AI assistance (Muse) under my direction: I set the product decisions, constraints, and deadlines; the AI wrote most of the code and drafts of these docs; I review, run, and own the result. Entries below describe what actually happened in the build session(s), not an idealised version.
 
-> _PLACEHOLDER — PP: read this, correct anything that does not match how you remember it, and add your own notes in your words before submitting._
 
 ## 2026-12-16 — Planning first, then the whole app
 
@@ -44,4 +43,4 @@ Still open, unchanged from yesterday: 10 todo-verify prices, no customer convers
 
 Verify the 10 todo-verify prices, run real customer conversations, enable the real LLM intake on Vercel (key + redeploy), add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
 
-_PLACEHOLDER — PP: add anything only you know: hours, what you ran yourself, what surprised you._
+Hours: approx 5-6 per day. I ran the app locally on my Mac, pushed to GitHub myself, and verified the live site opens in an incognito window.

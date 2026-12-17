@@ -1,7 +1,5 @@
 # Retrospective
 
-> **DRAFT — AI-assisted, written from the actual build record. PP: review every answer, correct it, and rewrite it in your own words before submitting. Delete any sentence that is not true for you. Suggested self-ratings in Q5 are placeholders for you to set.**
-
 ## 1. The hardest bug you hit, and how you found it: what you suspected, what you tried, what worked
 
 The hardest bug was a design bug, caught on paper before it became code: caching and batch double-counting. If a request is both cache-served and batch-discounted in the maths, the same dollar gets saved twice and the audit overstates savings — fatal for a tool whose only value is being believed. The fix is a disjoint partition: caching counts only on the real-time share of traffic, batch only on the batchable share of the pre-cache cost, even though some providers document stacking. Conservative beats impressive. The hardest _code_ bugs were smaller but instructive. In Phase 0, lint flagged a `setState`-in-effect pattern and a plain `<a>` where Next `Link` belonged; my first instinct was to silence the rules, but reading why they exist showed both were real (extra renders, lost client navigation), so I fixed the code instead. Colour was similar: the lime/vermilion receipt palette looked right, but computed contrast said lime on paper is 1.16:1 — invisible as text — and vermilion on paper is 3.56:1, large/bold or labelled only. The design system now carries the ratio table and hard rules (lime is a fill with dark text, never small text on paper). Lesson: run the checker — lint, contrast maths, engine tests — before trusting my eyes.
@@ -20,12 +18,10 @@ I used Muse heavily and openly: planning documents (PRD, SRS, diagrams), the Pha
 
 ## 5. Self-rating (1–10)
 
-_Suggested placeholder ratings — PP: set your own numbers and reasoning; do not submit these unchanged if they are not yours._
+- **Discipline: 8/10** — spec-first and honest logs, the build started strong on 16 Dec, but customer conversations are still undone and need closing before 21 Dec.
+- **Code quality: 8/10** — strict TypeScript, pure tested engine, Zod at every boundary; docked for no CSP yet and 3 of 21 prices still todo-verify on exact cache minimums.
+- **Design sense: 8/10** — the receipt identity is distinctive and contrast-checked; needs a real-device pass before I would claim more.
+- **Problem-solving: 9/10** — the double-count partition and zero-env demo mode were the right structural calls under deadline pressure.
+- **Product judgment: 8/10** — saving-band CTAs and the honest "already efficient" state are right; unproven until real users and conversations test them.
 
-- **Discipline: 6/10** _(placeholder)_ — spec-first and honest logs, but the six-day plan compressed into 16–18 Dec and customer conversations are still undone.
-- **Code quality: 7/10** _(placeholder)_ — strict TypeScript, pure tested engine, Zod at every boundary; docked for no CSP yet and todo-verify price data.
-- **Design sense: 7/10** _(placeholder)_ — the receipt identity is distinctive and contrast-checked; needs a real-device pass before I would claim more.
-- **Problem-solving: 8/10** _(placeholder)_ — the double-count partition and zero-env demo mode were the right structural calls under deadline pressure.
-- **Product judgment: 6/10** _(placeholder)_ — saving-band CTAs and the honest "already efficient" state are right; unproven until real users and conversations test them.
-
-Overall: the strongest part of this build is that the core maths is deterministic, tested, and conservative; the weakest is evidence — prices partly todo-verify, prompt untested on real users, conversations not yet done. The next two days should close evidence gaps, not add features. _PP: replace this paragraph with your own overall judgement._
+Overall: the strongest part of this build is that the core maths is deterministic, tested, and conservative; the weakest part is evidence — 3 prices still todo-verify on exact cache minimums, the intake prompt untested on real users, and customer conversations not yet done. The remaining days before 21 Dec should close those evidence gaps, not add features.

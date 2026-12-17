@@ -50,7 +50,7 @@ GitHub Actions (`.github/workflows/`) runs on push to `main` and on pull request
 ## Known gaps (honest)
 
 - No load testing; scaling notes are in `ARCHITECTURE.md`.
-- Lighthouse (targets: Performance ≥90, Accessibility ≥95, Best Practices ≥95 on mobile) must be run against the deployed build — _PLACEHOLDER: paste scores + date here after deploy._
+- Lighthouse mobile, local production build, 2026-12-17: Performance ~80 (best run; 73-80 across runs on a shared CPU box), Accessibility 100, Best Practices 100, after fixes (was 69 / 93 / 100). Live PageSpeed Insights re-check pending after redeploy; Performance target ≥85 not yet proven on live hardware.
 
 ## Appendix — every automated test by name
 

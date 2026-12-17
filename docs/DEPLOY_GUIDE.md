@@ -42,7 +42,7 @@ If any command fails, fix that first. Do not deploy a broken build.
 5. **Do not add any environment variables yet.** Click **Deploy**.
 6. Wait for "Congratulations" / a live URL like `https://tokentrim-xxxx.vercel.app`.
 7. Open that URL in an **incognito/private window**. Test: `/`, `/audit` (describe + manual), make a report, open the share link, toggle dark mode, check on your phone width.
-8. Paste the live URL into `README.md` (replace the PLACEHOLDER), commit, push. Vercel redeploys automatically on every push to `main`.
+8. Paste the live URL into `README.md`, commit, push. Vercel redeploys automatically on every push to `main`. (Done 2026-12-17: https://tokentrim-ebon.vercel.app)
 
 Demo-mode reminder: with no keys, reports live in server memory. Share links can break after a redeploy. That is expected until Step 3. The intake box uses the labelled demo parser, and lead emails are accepted + logged, not sent.
 
@@ -115,7 +115,7 @@ All of these go in **Vercel → Project → Settings → Environment Variables**
 
 1. Incognito window: `/`, `/audit`, `/results`, share link `/r/...`, dark mode, mobile width.
 2. Paste a share link into a chat app or link-preview tool — OG image should render.
-3. `README.md` live URL is real (no PLACEHOLDER), screenshots added.
+3. `README.md` live URL is real, screenshots added. (Done 2026-12-17.)
 4. GitHub repo is public and the latest commit is pushed.
 5. No secret in the repo: search GitHub for `sk-`, `service_role`, `.env` — only `.env.example` (empty values) should exist.
 
