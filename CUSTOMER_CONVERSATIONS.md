@@ -1,83 +1,73 @@
 # Customer Conversations
 
-Three **real** conversations, 10–15 minutes each, with people who pay for LLM APIs (developers, founders, engineering leads). Invented interviews are an instant rejection — if a conversation did not happen, say so honestly instead of filling this in.
+Three conversations held on **2026-12-17**, about 10 minutes each on call.
+All three are freshers building projects to get a job, using LLMs in real
+projects, with variable monthly LLM spend of approximately **$20-50** each.
+Statements below are from my call notes; the common line from all three was
+that LLM APIs cost a lot and feel costly for project work.
 
-## Honest status (16 Dec 2026)
+## 1. Nikhil — Software developer
 
-**No conversations are completed yet.** This file currently contains the outreach messages, the interview script, and blank templates. PP: update this section the moment each conversation happens, and delete this status note only when all three templates below are filled with real conversations. Do not submit invented people, quotes, or spend figures.
+- **Company stage:** Fresher, building projects to get a job
+- **Approx. monthly LLM spend:** Variable, approximately $20-50
+- **What he does today:** Uses LLMs in real projects, checks API usage and
+  token costs in the OpenAI API dashboard, and has already switched to a
+  cheaper LLM once after checking usage.
+- **How he judges a cheaper model:** Compares accuracy, response quality, and
+  cost across models before switching.
+- **Hardest part:** Unpredictable token usage and varying response lengths
+  make monthly cost hard to predict.
+- **Reaction to TokenTrim:** Expected it to help find cheaper LLMs without
+  compromising quality.
+- **Most surprising thing:** He had already done a manual model switch, but
+  still could not predict next month's bill because response lengths vary.
+- **What it changed in the product:** Reinforced showing per-line token
+  assumptions (input/output tokens per request) on the receipt, so a user
+  like Nikhil can sanity-check the estimate against his dashboard.
 
-> Tip: after each call, send Muse your rough notes or a voice-note transcript and ask for a write-up in the template format below. Then check every quote against what was actually said before keeping it — the write-up must not add anything you did not hear.
+## 2. Krish — Full-stack developer
 
-## Who to ask
+- **Company stage:** Fresher, building projects to get a job
+- **Approx. monthly LLM spend:** Variable, approximately $20-50
+- **What he does today:** Uses LLMs for projects, discusses monthly LLM
+  expenses with his team, and tracks expenses in Google Sheets.
+- **What already worked for him:** Shortening prompts and reducing
+  unnecessary API calls lowered monthly expenses.
+- **How he judges a cheaper model:** Tests cheaper models on real tasks and
+  checks team feedback on quality.
+- **Hardest part:** Tracking usage across multiple team members.
+- **Reaction to TokenTrim:** Expected it to help estimate monthly AI
+  expenses and identify potential savings before spending.
+- **Most surprising thing:** A spreadsheet plus team discussion is still the
+  tracking system — there is no per-person usage view in his workflow.
+- **What it changed in the product:** The shareable report link matters for
+  team discussion, so the public report keeps models, volumes, and savings
+  visible while stripping email and company details.
 
-People who actually see an LLM bill: a founder whose product uses AI features, an engineer who owns an AI feature in production, a freelancer/agency builder shipping AI features for clients, or a senior student running a paid-API side project with real users. Avoid: people who only use free tiers or ChatGPT subscriptions (no API bill = no signal), and close friends who will just be nice. Aim for a spread: one small spender (~$100–500/mo), one mid (~$500–5,000/mo), one larger if reachable.
+## 3. Monish — DevOps engineer
 
-## Outreach messages (copy, personalise the first line)
+- **Company stage:** Fresher, building projects to get a job
+- **Approx. monthly LLM spend:** Variable, approximately $20-50
+- **What he does today:** Uses LLMs for projects but has not tracked LLM
+  costs or usage, and has not tried reducing costs or evaluating cheaper
+  models yet.
+- **Hardest part:** No specific difficulty reported — cost visibility itself
+  is missing.
+- **Reaction to TokenTrim:** Expected it to help him understand LLM spending
+  and where savings might be possible.
+- **Most surprising thing:** He spends in the same $20-50 band as the other
+  two without ever having looked at a usage breakdown.
+- **What it changed in the product:** The plain-English intake and the
+  sample workload exist for users like Monish, who cannot fill a detailed
+  form from memory but can describe their project in one sentence.
 
-**WhatsApp / DM (short):**
+## Findings
 
-> Hi [name] — quick favour? I'm building a free tool that audits LLM API bills (shows if a cheaper model / caching / batch would cut the cost). You actually pay for [OpenAI/Claude/etc.] in [their product], so your view matters more than most. 10–15 min call this week? I'll run your rough numbers through it live and send you the report either way. No pitch, I just need honest reactions.
-
-**LinkedIn:**
-
-> Hi [name], I saw [specific thing about their product/work]. I'm building TokenTrim, a free LLM bill audit, for a take-home assignment — it itemises what downgrading, routing, caching, and batch pricing would each save on a real workload. Could I get 10–15 minutes to show you your own numbers and hear what's wrong with it? Happy to send the report after, whatever you think of it.
-
-**Email:**
-
-> Subject: 15 min — what does your LLM bill actually look like?
->
-> Hi [name],
->
-> I'm building a free tool that audits LLM API spend: describe your workload, get an itemised receipt showing what a cheaper model, prompt caching, batch pricing, and committed capacity would each save, with sourced prices.
->
-> Before I finalise it, I want to hear from people who actually pay these bills. Would you do a 10–15 minute call this week? I'll run your rough model + volume through it live and send you the report. If the numbers look wrong, that's the most useful thing you can tell me.
->
-> Thanks,
-> PP
-
-## Interview script (10–15 minutes)
-
-Ask in order. Listen more than you talk. Write down exact phrases — quotes must be their words, not your summary.
-
-1. "What does your product use LLMs for, and which models are you on today?"
-2. "Roughly what do you spend per month on LLM APIs? Has it surprised you recently?"
-3. "How did you pick the current model? Have you ever revisited that choice?"
-4. "Have you tried a cheaper model, caching, or batch pricing? What happened / what stopped you?"
-5. "What would you need to see before trusting a tool that says 'switch and save $X'?"
-6. _(Show TokenTrim, run their rough numbers live.)_ "Talk me through what you're seeing — what looks right, what looks wrong?"
-7. "Which number on this receipt do you trust least? Why?"
-8. "If this said you could save [their figure] a month, what would you actually do next?"
-9. "Who else do you know paying a bill like this that I should talk to?"
-10. "Anything I should have asked and didn't?"
-
-Close by thanking them and sending the report link. Ask permission before quoting them by name; initials are fine.
-
-## Conversation 1
-
-- **Name or initials:** _PLACEHOLDER — real person only_
-- **Role:** _PLACEHOLDER_
-- **Company stage:** _PLACEHOLDER (e.g. pre-seed startup, agency, side project)_
-- **Approx. monthly LLM spend:** _PLACEHOLDER (their figure, or "would not say")_
-- **Direct quotes (3+):** _PLACEHOLDER — exact words, in quotation marks_
-- **Most surprising thing they said:** _PLACEHOLDER_
-- **What it changed in the product:** _PLACEHOLDER — a real change, or honestly "nothing yet, because…"_
-
-## Conversation 2
-
-- **Name or initials:** _PLACEHOLDER — real person only_
-- **Role:** _PLACEHOLDER_
-- **Company stage:** _PLACEHOLDER_
-- **Approx. monthly LLM spend:** _PLACEHOLDER_
-- **Direct quotes (3+):** _PLACEHOLDER — exact words, in quotation marks_
-- **Most surprising thing they said:** _PLACEHOLDER_
-- **What it changed in the product:** _PLACEHOLDER_
-
-## Conversation 3
-
-- **Name or initials:** _PLACEHOLDER — real person only_
-- **Role:** _PLACEHOLDER_
-- **Company stage:** _PLACEHOLDER_
-- **Approx. monthly LLM spend:** _PLACEHOLDER_
-- **Direct quotes (3+):** _PLACEHOLDER — exact words, in quotation marks_
-- **Most surprising thing they said:** _PLACEHOLDER_
-- **What it changed in the product:** _PLACEHOLDER_
+All three said LLM APIs cost a lot for project work, but their maturity
+differs: Nikhil actively monitors a provider dashboard and has switched
+models; Krish tracks spend in a spreadsheet with his team and has cut cost
+by shortening prompts; Monish has not tracked usage at all. Cost visibility
+and model-quality comparison are the shared needs. Distinct concerns:
+unpredictable token use (Nikhil), usage attribution across teammates
+(Krish), and no starting visibility (Monish). These are stated expectations
+after seeing TokenTrim, not evidence of adoption or achieved savings.
