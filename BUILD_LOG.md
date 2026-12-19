@@ -1,7 +1,7 @@
 # Build Log
 
-One entry per day, matching git history. Day 1 and Day 2 below are factual.
-Days 3-6 are labelled drafts with the plan for each day; each one is converted
+One entry per day, matching git history. Days 1-4 below are factual.
+Days 5-6 are labelled drafts with the plan for each day; each one is converted
 to a factual entry on the day it happens, with the real hours for that day.
 
 ## Day 1 — 2026-12-16
@@ -19,41 +19,45 @@ to a factual entry on the day it happens, with the real hours for that day.
 **Hours worked:** 5-6
 **Shipped today:** TokenTrim went live on Vercel (production, from GitHub `main` commit `4ef06b0`): https://tokentrim-ebon.vercel.app, verified reachable without login (incognito-safe). The live site runs in zero-env demo mode — labelled demo parser for plain-English intake, no LLM key set yet; the deterministic cost engine is identical. Then a fix pass: landing receipt widget now renders the real computed figures on first paint (no $0.00 flash; count-up only when the user changes slider/model), Open Graph + Twitter card tags added to the landing page (report pages already had them, with the savings figure in the OG image), "Design" link removed from the public nav/footer/command palette (`/design` page kept), `POST /api/report` rate-limited to 20/hour/IP with tests, `vitest.config.ts` renamed to `vitest.config.mts`, Turbopack root pinned in `next.config.ts`, README live URL filled in, DEVLOG aligned with this log. Lint, typecheck, tests and production build re-run after the fixes. Held 3 customer conversations (Nikhil, Krish, Monish — freshers building projects, approx $20-50/month LLM spend each, about 10 minutes each on call) and wrote them up in CUSTOMER_CONVERSATIONS.md. RETRO finalised with self-ratings 8-9. Enabled real LLM intake on Vercel (Groq key in env, model openai/gpt-oss-20b after two 404 model names and an empty-response fix for reasoning models) and verified the live audit reaches the confirm step.
 **Learned:** A count-up that starts at 0 makes the first paint lie ($0.00) even when the engine is right — render the real number first, animate only on change. Deployment protection settings are worth checking explicitly: preview URLs can sit behind login while the production domain is public.
-**Stuck on:** Real LLM intake not yet enabled on the live site (needs `LLM_API_KEY` in Vercel + redeploy); 3 of 21 model prices still todo-verify (exact cache minimums providers do not publish).
-**Tomorrow:** Push performance/accessibility fixes, new screenshots and the demo video with voice; redeploy and re-check Lighthouse on the live URL.
+**Stuck on:** 3 of 21 model prices still todo-verify (exact cache minimums providers do not publish); live Lighthouse score not yet measured on the deployed URL.
+**Tomorrow:** Day 3 check-in: confirm the exposed Groq key was rotated, convert the Day 3 log entry, keep daily commits going toward 5 distinct commit days.
+
+---
+
+## Day 3 — 2026-12-18
+
+**Hours worked:** _confirm — no commit landed this day_
+**Shipped today:** No code or docs commit on 18 Dec (git history shows the last commit on 17 Dec, `ea7771b`). Day 3 check-in only: confirmed the remaining list before the 21 Dec deadline — rotate the Groq key that was pasted in chat on 17 Dec (exposed; Vercel must hold a fresh key, model setup `openai/gpt-oss-20b` unchanged), convert BUILD_LOG days daily with real commits, and run the live Lighthouse check. The performance/accessibility fixes, fresh screenshots and voiced demo video planned for this day had already shipped on 17 Dec.
+**Learned:** A plan written ahead drifts from reality within a day — the log has to record what actually happened, including a no-commit day, because it is checked against git history.
+**Stuck on:** Groq key rotation unconfirmed; distinct commit days so far are 16 and 17 Dec only, so 19, 20 and 21 Dec commits are now required to reach 5.
+**Tomorrow:** Verification pass (tests, required files, live health), BUILD_LOG Days 4-6 written, today's commit pushed.
+
+---
+
+## Day 4 — 2026-12-19
+
+**Hours worked:** _confirm on the day_
+**Shipped today:** Final verification pass: all 14 required submission files plus `.github/workflows/ci.yml` present at repo root; test suite re-run green (87/87 tests, 16 files); live site health re-checked. Tried PageSpeed Insights on the live URL — API quota exceeded (429), so no live Lighthouse score claimed yet; local mobile scores stand at Performance ~80, Accessibility 100, Best Practices 100. BUILD_LOG Day 3 converted to a factual entry (including the no-commit day) and Days 5-6 plans written below; this entry committed today for the third distinct commit day.
+**Learned:** Quota-limited tooling cannot be the only evidence path — local Lighthouse plus honest labelling beats claiming a live score that was never measured.
+**Stuck on:** Live Lighthouse still unmeasured (PageSpeed quota); Groq key rotation still to confirm; 3 of 21 prices todo-verify on exact cache minimums.
+**Tomorrow:** Docs final pass, live Lighthouse retry (or run pagespeed.web.dev manually), Day 5 commit.
 
 ---
 
 ## DRAFT — following days (plan, convert each day)
 
-### DRAFT Day 3 — 2026-12-18
-
-**Hours worked:** _approx 5-6, confirm on the day_
-**Shipped today:** _DRAFT — performance and accessibility fixes (Accessibility 93 to 100 locally, landing transfer size cut), fresh screenshots, demo video with voice narration, redeploy to Vercel, Lighthouse re-check on the live URL._
-**Learned:** _DRAFT_
-**Stuck on:** _DRAFT_
-**Tomorrow:** _DRAFT — customer conversations and enabling the real LLM on Vercel._
-
-### DRAFT Day 4 — 2026-12-19
-
-**Hours worked:** _approx 5-6, confirm on the day_
-**Shipped today:** _DRAFT — customer conversations written up from real notes, LLM API key set in Vercel with AI_ENABLED=true, live intake tested end to end._
-**Learned:** _DRAFT_
-**Stuck on:** _DRAFT_
-**Tomorrow:** _DRAFT — RETRO and docs final pass._
-
 ### DRAFT Day 5 — 2026-12-20
 
 **Hours worked:** _approx 5-6, confirm on the day_
-**Shipped today:** _DRAFT — RETRO rewritten in my own words, README and submission files final check, CI green confirmed._
-**Learned:** _DRAFT_
+**Shipped today:** _DRAFT — README and submission files final read-through, live Lighthouse score recorded in TESTS.md, CI green confirmed on latest commit, Day 5 commit pushed._
+**Learned:** _DRAFT — write from what actually happened._
 **Stuck on:** _DRAFT_
-**Tomorrow:** _DRAFT — final checklist and submit._
+**Tomorrow:** _DRAFT — final checklist and submit before 21 Dec 11:59 PM IST._
 
 ### DRAFT Day 6 — 2026-12-21
 
 **Hours worked:** _approx 5-6, confirm on the day_
-**Shipped today:** _DRAFT — final verification: repo public, live URL opens in incognito, every required file at repo root, submission form sent._
-**Learned:** _DRAFT_
+**Shipped today:** _DRAFT — final verification: repo public, live URL opens in incognito, live audit tested once more, every required file at repo root, submission form sent with repo and live URLs._
+**Learned:** _DRAFT — write from what actually happened._
 **Stuck on:** _DRAFT_
 **Tomorrow:** _DRAFT — wait for Round 1 result; keep prices and conversations updated._
