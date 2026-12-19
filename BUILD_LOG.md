@@ -26,7 +26,7 @@ to a factual entry on the day it happens, with the real hours for that day.
 
 ## Day 3 — 2026-12-18
 
-**Hours worked:** 5-6
+**Hours worked:** check-in only — no build hours, no commit this day
 **Shipped today:** No code or docs commit on 18 Dec (git history shows the last commit on 17 Dec, `ea7771b`). Day 3 check-in only: confirmed the remaining list before the 21 Dec deadline — rotate the Groq key that was pasted in chat on 17 Dec (exposed; Vercel must hold a fresh key, model setup `openai/gpt-oss-20b` unchanged), convert BUILD_LOG days daily with real commits, and run the live Lighthouse check. The performance/accessibility fixes, fresh screenshots and voiced demo video planned for this day had already shipped on 17 Dec.
 **Learned:** A plan written ahead drifts from reality within a day — the log has to record what actually happened, including a no-commit day, because it is checked against git history.
 **Stuck on:** Groq key rotation unconfirmed; distinct commit days so far are 16 and 17 Dec only, so 19, 20 and 21 Dec commits are now required to reach 5.
@@ -48,7 +48,7 @@ to a factual entry on the day it happens, with the real hours for that day.
 
 ### DRAFT Day 5 — 2026-12-20
 
-**Hours worked:** 5-6
+**Hours worked:** _fill on the day (20 Dec)_
 **Shipped today:** _DRAFT — README and submission files final read-through, live Lighthouse score recorded in TESTS.md, CI green confirmed on latest commit, Day 5 commit pushed._
 **Learned:** _DRAFT — write from what actually happened._
 **Stuck on:** _DRAFT_
@@ -56,7 +56,7 @@ to a factual entry on the day it happens, with the real hours for that day.
 
 ### DRAFT Day 6 — 2026-12-21
 
-**Hours worked:** 5-6
+**Hours worked:** _fill on the day (21 Dec)_
 **Shipped today:** _DRAFT — final verification: repo public, live URL opens in incognito, live audit tested once more, every required file at repo root, submission form sent with repo and live URLs._
 **Learned:** _DRAFT — write from what actually happened._
 **Stuck on:** _DRAFT_
