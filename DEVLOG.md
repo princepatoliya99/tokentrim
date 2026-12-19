@@ -13,11 +13,11 @@ Then the plan changed twice in one day: first a submit-today scare, then PP's cl
 
 ## 2026-12-17 — Live on Vercel, then a fix pass
 
-TokenTrim deployed to Vercel production from GitHub `main` (`4ef06b0`): https://tokentrim-ebon.vercel.app. It opens without login (production domain is public; only preview URLs sit behind Vercel login). The live site runs zero-env demo mode: plain-English intake uses the labelled demo parser because no LLM key is set on Vercel yet — the cost engine and report maths are the same either way, and `/api/health` says so honestly.
+TokenTrim deployed to Vercel production from GitHub `main` (`4ef06b0`): https://tokentrim-ebon.vercel.app. It opens without login (production domain is public; only preview URLs sit behind Vercel login). It first went live in zero-env demo mode (labelled demo parser); later the same day real LLM intake was enabled on Vercel via Groq `openai/gpt-oss-20b` and verified live reaching the confirm step — `/api/health` now reports `intakeMode: "llm"`.
 
-Same-day fixes, matching `BUILD_LOG.md` Day 2: the landing receipt widget rendered $0.00 on first paint before counting up — it now server-renders the real computed figures and only animates when the user changes the slider or model. Landing page gained Open Graph + Twitter card tags (report pages already had them, savings figure in the OG image). The "Design" link came out of the public nav, footer and command palette; the `/design` page itself stays. `POST /api/report` got the missing rate limit (20/hour/IP, 429 with `retryAfterSeconds`, tested). `vitest.config.ts` became `vitest.config.mts`, Turbopack's root is pinned in `next.config.ts`, and the README now carries the real live URL plus the honest demo-parser status.
+Same-day fixes, matching `BUILD_LOG.md` Day 2: the landing receipt widget rendered $0.00 on first paint before counting up — it now server-renders the real computed figures and only animates when the user changes the slider or model. Landing page gained Open Graph + Twitter card tags (report pages already had them, savings figure in the OG image). The "Design" link came out of the public nav, footer and command palette; the `/design` page itself stays. `POST /api/report` got the missing rate limit (20/hour/IP, 429 with `retryAfterSeconds`, tested). `vitest.config.ts` became `vitest.config.mts`, Turbopack's root is pinned in `next.config.ts`, and the README now carries the real live URL plus the honest intake-mode status.
 
-Still open, unchanged from yesterday: 10 todo-verify prices, no customer conversations completed yet, real LLM intake not yet enabled on the live site.
+Closed the same day: prices verified down to 3 todo-verify (exact cache minimums), 3 customer conversations held and written up, real LLM intake enabled and verified live. Still open: live Lighthouse score on the deployed URL.
 
 ## Decisions that mattered
 
@@ -44,3 +44,11 @@ Still open, unchanged from yesterday: 10 todo-verify prices, no customer convers
 Verify the 10 todo-verify prices, run real customer conversations, enable the real LLM intake on Vercel (key + redeploy), add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
 
 Hours: approx 5-6 per day. I ran the app locally on my Mac, pushed to GitHub myself, and verified the live site opens in an incognito window.
+
+## 2026-12-18 — Check-in only
+
+No commit this day. Remaining list confirmed before the 21 Dec deadline: rotate the exposed Groq key, daily BUILD_LOG conversion with real commits, live Lighthouse check.
+
+## 2026-12-19 — Verification pass
+
+All 14 required submission files plus CI present; tests re-run 87/87 green; PageSpeed Insights on the live URL hit API quota (429), so no live Lighthouse score is claimed — local mobile scores stand (Performance ~80, Accessibility 100, Best Practices 100). BUILD_LOG Days 3-4 converted to factual entries, Days 5-6 planned.
