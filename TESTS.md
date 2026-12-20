@@ -50,7 +50,8 @@ GitHub Actions (`.github/workflows/`) runs on push to `main` and on pull request
 ## Known gaps (honest)
 
 - No load testing; scaling notes are in `ARCHITECTURE.md`.
-- Lighthouse mobile, local production build, 2026-12-17: Performance ~80 (best run; 73-80 across runs on a shared CPU box), Accessibility 100, Best Practices 100, after fixes (was 69 / 93 / 100). Live PageSpeed Insights re-check pending after redeploy; Performance target ≥85 not yet proven on live hardware.
+- Lighthouse mobile, local production build, 2026-12-17: Performance ~80 (best run; 73-80 across runs on a shared CPU box), Accessibility 100, Best Practices 100, after fixes (was 69 / 93 / 100).
+- Lighthouse mobile, live PageSpeed Insights, 2026-12-20: Performance 100, Accessibility 100, Best Practices 100, SEO 100 on https://tokentrim-ebon.vercel.app (report: https://pagespeed.web.dev/analysis/https-tokentrim-ebon-vercel-app/uvb0hhuoto0onynr965pez?form_factor=mobile). No failing audits; only non-failing diagnostics (render-blocking ~140ms, legacy JS ~14KiB, unused JS ~50KiB).
 
 ## Appendix — every automated test by name
 

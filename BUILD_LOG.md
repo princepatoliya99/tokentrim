@@ -1,7 +1,7 @@
 # Build Log
 
-One entry per day, matching git history. Days 1-4 below are factual.
-Days 5-6 are labelled drafts with the plan for each day; each one is converted
+One entry per day, matching git history. Days 1-5 below are factual.
+Day 6 is a labelled draft with the plan for each day; it is converted
 to a factual entry on the day it happens, with the real hours for that day.
 
 ## Day 1 — 2026-12-16
@@ -46,13 +46,15 @@ to a factual entry on the day it happens, with the real hours for that day.
 
 ## DRAFT — following days (plan, convert each day)
 
-### DRAFT Day 5 — 2026-12-20
+## Day 5 — 2026-12-20
 
-**Hours worked:** _fill on the day (20 Dec)_
-**Shipped today:** _DRAFT — README and submission files final read-through, live Lighthouse score recorded in TESTS.md, CI green confirmed on latest commit, Day 5 commit pushed._
-**Learned:** _DRAFT — write from what actually happened._
-**Stuck on:** _DRAFT_
-**Tomorrow:** _DRAFT — final checklist and submit before 21 Dec 11:59 PM IST._
+**Hours worked:** 5-6
+**Shipped today:** Live Lighthouse check completed via PageSpeed Insights (mobile): Performance 100, Accessibility 100, Best Practices 100, SEO 100 on the deployed URL, no failing audits — recorded in TESTS.md with the report link. The PageSpeed API itself was quota-limited (429) on 19 and 20 Dec, so the check was run on pagespeed.web.dev. README and submission files final read-through; this entry committed today for the fourth distinct commit day (16, 17, 19, 20 Dec).
+**Learned:** Local Lighthouse on a shared CPU box understated the live score badly (~80 local vs 100 live) — measure on the real deployment before optimising further.
+**Stuck on:** Groq key rotation still to confirm (exposed key from 17 Dec chat must be deleted; Vercel key freshness unconfirmed); 3 of 21 prices todo-verify on exact cache minimums.
+**Tomorrow:** Final checklist, Day 6 commit, submit form before 21 Dec 11:59 PM IST.
+
+---
 
 ### DRAFT Day 6 — 2026-12-21
 
