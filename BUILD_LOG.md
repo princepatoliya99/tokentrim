@@ -51,7 +51,7 @@ to a factual entry on the day it happens, with the real hours for that day.
 **Hours worked:** 5-6
 **Shipped today:** Live Lighthouse check completed via PageSpeed Insights (mobile): Performance 100, Accessibility 100, Best Practices 100, SEO 100 on the deployed URL, no failing audits — recorded in TESTS.md with the report link. The PageSpeed API itself was quota-limited (429) on 19 and 20 Dec, so the check was run on pagespeed.web.dev. README and submission files final read-through; this entry committed today for the fourth distinct commit day (16, 17, 19, 20 Dec).
 **Learned:** Local Lighthouse on a shared CPU box understated the live score badly (~80 local vs 100 live) — measure on the real deployment before optimising further.
-**Stuck on:** Groq key rotation still to confirm (exposed key from 17 Dec chat must be deleted; Vercel key freshness unconfirmed); 3 of 21 prices todo-verify on exact cache minimums.
+**Stuck on:** 3 of 21 prices todo-verify on exact cache minimums. Groq key rotated 20 Dec: fresh key pasted by PP directly into Vercel env, redeployed, live audit retested to the confirm step with the new key.
 **Tomorrow:** Final checklist, Day 6 commit, submit form before 21 Dec 11:59 PM IST.
 
 ---
