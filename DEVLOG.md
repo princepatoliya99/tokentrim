@@ -34,14 +34,14 @@ Closed the same day: prices verified down to 3 todo-verify (exact cache minimums
 
 ## What I do not trust yet
 
-- 10 of 21 model prices are marked todo-verify in `PRICING_SOURCES.md` (secondary terms confirmed, primary page not fully re-checked). They are labelled, not hidden.
+- 3 of 21 models are marked todo-verify in `PRICING_SOURCES.md` on exact minimum cache tokens only (providers publish a range, not an exact value). Base prices for all 21 were checked against official pages on 2026-12-17.
 - The intake prompt has only been exercised with test inputs I wrote (including a support-bot example), not real user text. Inferred-field defaults are guesses until real users correct them.
 - No customer conversations are completed yet — see `CUSTOMER_CONVERSATIONS.md` for the honest status and the outreach plan.
 - Lighthouse still needs a run on the deployed build before submitting.
 
 ## Next (if time after submission)
 
-Verify the 10 todo-verify prices, run real customer conversations, enable the real LLM intake on Vercel (key + redeploy), add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
+Resolve the 3 remaining todo-verify cache minimums when providers publish exact values, add a strict CSP, and put durable storage (Supabase) behind the deployed demo so share links survive redeploys.
 
 Hours: approx 5-6 per day. I ran the app locally on my Mac, pushed to GitHub myself, and verified the live site opens in an incognito window.
 

@@ -118,7 +118,7 @@ The engine is not the bottleneck — it is microseconds of arithmetic per line a
 ## Limitations (honest)
 
 - **Demo share links are not durable** on serverless hosting (per-instance memory). Real deployments need Supabase keys.
-- **Prices are a snapshot** (2026-12-16): 11 of 21 models verified against official pages, 10 marked todo-verify. Prices change; the report is an estimate, not a quote.
+- **Prices are a snapshot** (checked 2026-12-17): 18 of 21 models verified against official pages, 3 marked todo-verify on exact minimum cache tokens only. Prices change; the report is an estimate, not a quote.
 - **Quality tiers are judgement**, informed by benchmarks and provider positioning, not a guarantee that a cheaper model will match quality on _your_ workload. The app tells users to validate before switching.
 - **Routing easy-share and cache write/read split (5/95) are stated assumptions**, adjustable in what-if, not measurements of the user's traffic.
 - **No CSP header yet**; other security headers are set.
