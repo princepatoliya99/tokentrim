@@ -57,7 +57,7 @@ to a factual entry on the day it happens, with the real hours for that day.
 ## Day 6 — 2026-12-21
 
 **Hours worked:** final submission day
-**Shipped today:** Final verification and consistency fix: corrected stale price-verification counts across README, ARCHITECTURE, DEVLOG and RETRO to match PRICING_SOURCES (18 of 21 verified on 2026-12-17, 3 todo-verify on exact cache minimums only). Live site, repo files and CI re-checked; submission form sent with repo and live URLs. This entry committed today for the fifth distinct commit day (16, 17, 19, 20, 21 Dec).
+**Shipped today:** Final verification and consistency fix: corrected stale price-verification counts across README, ARCHITECTURE, DEVLOG and RETRO to match PRICING_SOURCES (18 of 21 verified on 2026-12-17, 3 todo-verify on exact cache minimums only). Live site, repo files and CI re-checked before sending the submission form with repo and live URLs today. This entry committed today for the fifth distinct commit day (16, 17, 19, 20, 21 Dec).
 **Learned:** One source of truth matters — a verified count updated in one file but stale in four others is exactly the kind of contradiction a reviewer spots first.
 **Stuck on:** 3 cache-minimum values providers do not publish exactly; kept labelled todo-verify rather than guessed.
 **Tomorrow:** Wait for Round 1 result; keep prices and conversations updated.
